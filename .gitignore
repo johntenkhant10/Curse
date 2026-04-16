@@ -8,6 +8,10 @@ node_modules/
 dist/
 web-build/
 expo-env.d.ts
+.eas/
+
+# editor
+.idea/
 
 # Native
 .kotlin/
@@ -31,7 +35,16 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
+.env.*
+!.env.example
 .env*.local
+
+# Firebase native config files (keep local, do not commit)
+google-services.json
+GoogleService-Info.plist
+assets/GoogleService-Info.plist
+ios/**/GoogleService-Info.plist
 
 # typescript
 *.tsbuildinfo

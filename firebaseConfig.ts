@@ -1,18 +1,31 @@
-import { initializeApp } from "firebase/app";
+import { initializeApp, type FirebaseOptions } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getFunctions } from "firebase/functions";
 
-// Your Firebase configuration (from your web app setup)
-const firebaseConfig = {
-  apiKey: "AIzaSyBZwnf4lXKmH-EYkZ2EGy-wIN5kfQUo41w",
-  authDomain: "cursed-293c4.firebaseapp.com",
-  projectId: "cursed-293c4",
-  storageBucket: "cursed-293c4.firebasestorage.app",
-  messagingSenderId: "664600329660",
-  appId: "1:664600329660:web:808f07f34d04a901ab7fb9",
-  measurementId: "G-E266TKHDPB"
+const firebaseConfig: FirebaseOptions = {
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
+  measurementId: process.env.EXPO_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
+
+const missingEnvVars = [
+  ["EXPO_PUBLIC_FIREBASE_API_KEY", firebaseConfig.apiKey],
+  ["EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN", firebaseConfig.authDomain],
+  ["EXPO_PUBLIC_FIREBASE_PROJECT_ID", firebaseConfig.projectId],
+  ["EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET", firebaseConfig.storageBucket],
+  ["EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID", firebaseConfig.messagingSenderId],
+  ["EXPO_PUBLIC_FIREBASE_APP_ID", firebaseConfig.appId],
+].filter(([, value]) => !value);
+
+if (missingEnvVars.length > 0) {
+  const missingKeys = missingEnvVars.map(([key]) => key).join(", ");
+  throw new Error(`Missing Firebase environment variables: ${missingKeys}`);
+}
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
