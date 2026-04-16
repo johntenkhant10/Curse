@@ -1,0 +1,20 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true
+  },
+  "include": [
+    "./AIService.ts",
+    "./App.tsx",
+    "./AuthService.ts",
+    "./FoodService.ts",
+    "./ProfileService.ts",
+    "./firebaseConfig.ts",
+    "./index.ts"
+  ],
+  "exclude": [
+    "functions",
+    "ios",
+    "node_modules"
+  ]
+}
